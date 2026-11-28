@@ -1,7 +1,7 @@
 # Best Cars Dealership â€“ Full Stack Developer Capstone
 
 - **Repository name:** xrwvm-fullstack_developer_capstone
-- **Project name:** Best Cars Dealership – Full-stack Development Capstone Project
+- **Project name:** Best Cars Dealership - Full-stack Development Capstone Project
 
 A national car dealership web application where customers can browse dealerships,
 filter them by state, read reviews with sentiment analysis, and post reviews of
