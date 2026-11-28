@@ -179,11 +179,14 @@ def get_dealer_reviews(request, dealer_id):
     # Analyze the sentiment of each review
     for review_detail in reviews:
 
-        sentiment = analyze_review_sentiments(
+        response = analyze_review_sentiments(
             review_detail["review"]
         )
 
-        review_detail["sentiment"] = sentiment
+        if response and "sentiment" in response:
+            review_detail["sentiment"] = response["sentiment"]
+        else:
+            review_detail["sentiment"] = "neutral"
 
     return JsonResponse({
         "status": 200,
