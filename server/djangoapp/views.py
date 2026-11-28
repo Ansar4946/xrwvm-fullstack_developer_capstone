@@ -1,4 +1,3 @@
-
 import logging
 import json
 
@@ -221,8 +220,26 @@ def get_cars(request):
 
 
 # ==========================================
-# ADD REVIEW - TO BE IMPLEMENTED
+# ADD REVIEW
 # ==========================================
 
-# def add_review(request):
-#     ...
+@csrf_exempt
+def add_review(request):
+
+    if request.user.is_anonymous:
+        return JsonResponse({
+            "status": 403,
+            "message": "Unauthorized"
+        })
+
+    data = json.loads(request.body)
+
+    try:
+        post_review(data)
+        return JsonResponse({"status": 200})
+    except Exception as err:
+        logger.error("Error in posting review: %s", err)
+        return JsonResponse({
+            "status": 401,
+            "message": "Error in posting review"
+        })

@@ -1,4 +1,3 @@
-
 from django.urls import path
 from django.conf.urls.static import static
 from django.conf import settings
@@ -48,9 +47,6 @@ urlpatterns = [
     # ======================================
     # DEALERSHIP ENDPOINTS
     # ======================================
-    path(route='get_dealers/', view=views.get_dealerships, name='get_dealers'),
-
-
     # Get all dealerships
     path(
         route='get_dealers',
@@ -76,7 +72,6 @@ urlpatterns = [
     # ======================================
     # DEALERSHIP REVIEWS
     # ======================================
-          <Route path="/postreview/:id" element={<PostReview/>} />
 
 
     # Get reviews of a particular dealer
@@ -87,7 +82,12 @@ urlpatterns = [
     ),
 
 
-        path(route='add_review', view=views.add_review, name='add_review'),
+    # Post a review
+    path(
+        route='add_review',
+        view=views.add_review,
+        name='add_review'
+    ),
 
 
 ] + static(
