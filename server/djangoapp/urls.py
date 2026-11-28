@@ -48,6 +48,8 @@ urlpatterns = [
     # ======================================
     # DEALERSHIP ENDPOINTS
     # ======================================
+    path(route='get_dealers/', view=views.get_dealerships, name='get_dealers'),
+
 
     # Get all dealerships
     path(
@@ -74,6 +76,8 @@ urlpatterns = [
     # ======================================
     # DEALERSHIP REVIEWS
     # ======================================
+          <Route path="/postreview/:id" element={<PostReview/>} />
+
 
     # Get reviews of a particular dealer
     path(
